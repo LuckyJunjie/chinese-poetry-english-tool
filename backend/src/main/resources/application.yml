@@ -49,14 +49,23 @@ mybatis-plus:
 
 # LLM配置 (重要: 需要设置环境变量 OPENAI_API_KEY)
 llm:
-  provider: openai                    # openai 或 azure
-  api-key: ${OPENAI_API_KEY:}        # 从环境变量读取
-  model: gpt-4                       # 模型名称
-  base-url: https://api.openai.com   # API 基础URL
-  temperature: 0.7                   # 生成温度
-  max-tokens: 2000                   # 最大token数
-  max-daily-requests: 1000          # 每日请求上限
-  cache-ttl-hours: 24                # 缓存有效期(小时)
+  default-provider: openai                    # 默认提供商
+  # OpenAI 配置
+  openai:
+    api-key: ${OPENAI_API_KEY:}              # 从环境变量读取
+    model: gpt-4                             # 模型名称
+    base-url: https://api.openai.com         # API 基础URL
+    temperature: 0.7                          # 生成温度
+    max-tokens: 2000                          # 最大token数
+  # Azure OpenAI 配置 (可选)
+  azure:
+    api-key: ${AZURE_OPENAI_KEY:}
+    base-url: ${AZURE_OPENAI_ENDPOINT:}
+    model: gpt-4
+    api-version: "2023-05-15"
+  # 通用配置
+  max-daily-requests: 1000                     # 每日请求上限
+  cache-ttl-hours: 24                          # 缓存有效期(小时)
 
 # 批量任务配置
 batch:
