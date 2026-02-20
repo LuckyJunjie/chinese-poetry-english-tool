@@ -1,0 +1,108 @@
+// 全局样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+#app {
+  height: 100%;
+}
+
+// 主题色
+$primary-color: #1B2A4A;
+$accent-color: #BF6F5A;
+$success-color: #67c23a;
+$warning-color: #e6a23c;
+$danger-color: #f56c6c;
+$info-color: #909399;
+
+// 覆盖 Element Plus 主题色
+.el-button--primary {
+  --el-button-bg-color: $primary-color;
+  --el-button-border-color: $primary-color;
+  --el-button-hover-bg-color: lighten($primary-color, 10%);
+  --el-button-hover-border-color: lighten($primary-color, 10%);
+}
+
+.el-button--success {
+  --el-button-bg-color: $accent-color;
+  --el-button-border-color: $accent-color;
+}
+
+// 页面标题
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: $primary-color;
+  margin-bottom: 20px;
+}
+
+// 卡片样式
+.el-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+// 表格样式
+.el-table {
+  th.el-table__cell {
+    background-color: #fafafa;
+    color: $primary-color;
+    font-weight: 600;
+  }
+}
+
+// 状态标签
+.status-tag {
+  &.draft { color: $info-color; }
+  &.pending_review { color: $warning-color; }
+  &.reviewed { color: #409eff; }
+  &.published { color: $success-color; }
+}
+
+// 评分样式
+.grade {
+  font-weight: bold;
+  
+  &.grade-A { color: $success-color; }
+  &.grade-B { color: #409eff; }
+  &.grade-C { color: $warning-color; }
+  &.grade-D { color: $danger-color; }
+}
+
+// 动画
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+// 滚动条
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+  
+  &:hover {
+    background: #a8a8a8;
+  }
+}

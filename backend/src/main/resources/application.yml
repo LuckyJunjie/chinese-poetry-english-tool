@@ -1,0 +1,81 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: chinese-poetry-english-tool
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/poetry_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# MyBatis Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.poetry.model
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+# LLM配置 (重要: 需要设置环境变量 OPENAI_API_KEY)
+llm:
+  provider: openai                    # openai 或 azure
+  api-key: ${OPENAI_API_KEY:}        # 从环境变量读取
+  model: gpt-4                       # 模型名称
+  base-url: https://api.openai.com   # API 基础URL
+  temperature: 0.7                   # 生成温度
+  max-tokens: 2000                   # 最大token数
+  max-daily-requests: 1000          # 每日请求上限
+  cache-ttl-hours: 24                # 缓存有效期(小时)
+
+# 批量任务配置
+batch:
+  concurrent-limit: 5                # 并发数
+  default-max-attempts: 3            # 默认最大尝试次数
+
+# 文件上传配置
+file:
+  upload-dir: ./uploads
+  max-size: 10MB
+
+# 业务配置
+poetry:
+  max-free-poems: 5                  # 免费诗歌最大数量
+  max-keywords: 20                   # 最大生词数
+  cultural-tip-min-words: 20         # 文化小贴士最小词数
+  cultural-tip-max-words: 100        # 文化小贴士最大词数
+
+logging:
+  level:
+    com.poetry: INFO
+    org.springframework: WARN
